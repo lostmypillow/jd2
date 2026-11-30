@@ -1,9 +1,9 @@
-import { downloadsV2Group, downloadControllerGroup, downloadEventsGroup } from "../api";
+import { downloadsV2Group, downloadControllerGroup } from "../api";
 import { EndpointCard } from "../components/EndpointCard";
 export function Packages() {
   return (
     <>
-          {[downloadsV2Group, downloadEventsGroup, downloadControllerGroup].map((group) => (
+          {[downloadsV2Group, downloadControllerGroup].map((group) => (
             <section key={group.name}>
               <h2>
                 {group.name} (<code>{group.basePath}</code>)

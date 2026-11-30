@@ -32,6 +32,12 @@ const collectorRoute = createRoute({
   component: Collector,
 })
 
+const addRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/add',
+  component: Add,
+})
+
 const settingsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/settings',
@@ -44,19 +50,15 @@ const demoRoute = createRoute({
   component: Home,
 })
 
-const addRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/add',
-  component: Add,
-})
+
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
   packagesRoute,
   collectorRoute,
+  addRoute,
   settingsRoute,
   demoRoute,
-  addRoute,
 ])
 
 export const router = createRouter({ routeTree })

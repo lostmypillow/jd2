@@ -11,10 +11,10 @@ export interface CrawledLink {
     enabled?: boolean | null
     host?: string | null
     name?: string | null
-    packageUUID?: number | null
+    packageUUID?: string | null
     priority?: Priority | null
     url?: string | null
-    uuid?: number | null
+    uuid?: string | null
     variant?: LinkVariant | null
     variants?: boolean | null
     infoMap?: JsonMap | null

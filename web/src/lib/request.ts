@@ -1,5 +1,6 @@
 export interface RequestOptions {
   params?: Record<string, string | number | boolean | string[] | undefined | null>
+  json?: unknown
   body?: string
   headers?: Record<string, string>
 }
@@ -28,14 +29,19 @@ export async function request<T>(
 
   const res = await fetch(url, {
     method,
-    ...(options?.body !== undefined
+    ...(options?.json !== undefined
       ? {
-          headers: { 'Content-Type': 'text/plain', ...options.headers },
-          body: options.body,
+          headers: { 'Content-Type': 'application/json', ...options.headers },
+          body: JSON.stringify(options.json),
         }
-      : options?.headers
-        ? { headers: options.headers }
-        : {}),
+      : options?.body !== undefined
+        ? {
+            headers: { 'Content-Type': 'text/plain', ...options.headers },
+            body: options.body,
+          }
+        : options?.headers
+          ? { headers: options.headers }
+          : {}),
   })
 
   if (!res.ok) {

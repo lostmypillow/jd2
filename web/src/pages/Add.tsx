@@ -1,20 +1,10 @@
+import { linkGrabberApi } from "../api";
 import { useRef, useState } from "react";
-import { linkGrabberApi} from "../api";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Checkbox from "@mui/material/Checkbox";
-import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import { useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import ContentPasteIcon from "@mui/icons-material/ContentPaste";
-import SendIcon from '@mui/icons-material/Send';
 import * as React from "react";
+
 export function Add() {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [rawLinks, setRawLinks] = useState<string>("");
-  const [autoStart, setAutoStart] = useState<boolean>(false)
+  const [autoStart, setAutoStart] = useState<boolean>(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   async function handlePasteClick() {
@@ -28,86 +18,115 @@ export function Add() {
     }
   }
 
-
   async function handleAddLink() {
-      await linkGrabberApi.addLinks({
-          assignJobID:true,
-          autostart: autoStart,
-          destinationFolder: '/home',
-          links: rawLinks
-      })
+    // await linkGrabberApi.addLinks({
+    //   destinationFolder: "/downloads",
+    //   links: rawLinks,
+    // });
+      console.log(`Adding link ${rawLinks}`)
   }
 
   return (
     <div
-      id="here"
       style={{
         display: "flex",
         flexDirection: "column",
         height: "100%",
-        gap: "4px",
+        gap: "12px",
       }}
     >
+
+
       <div
-        id="add-buttons"
+        id="here"
         style={{
           display: "flex",
-          flexDirection: "row",
-          gap: "8px",
-          width: "100%",
-          padding: "1ch",
+          flexDirection: "column",
+          flex: 1,
+          minHeight: "200px",
+          gap: "4px",
         }}
       >
-        <FormGroup>
-          <FormControlLabel
-            control={<Checkbox checked={autoStart} onChange={(event: React.ChangeEvent<HTMLInputElement>) => setAutoStart(event.target.checked)} />}
-            label="Autostart"
-          />
-        </FormGroup>
-         {isMobile ? (
-          <IconButton aria-label="Paste Links" onClick={handlePasteClick}>
-            <ContentPasteIcon />
-          </IconButton>
-        ) : (
-          <Button
-            style={{ flex: 1, whiteSpace: "nowrap" }}
-            variant="outlined"
-            startIcon={<ContentPasteIcon />}
-            onClick={handlePasteClick}
-          >
-            Paste Links
-          </Button>
-        )}
-        <Button
-          style={{ flex: 1, whiteSpace: "nowrap" }}
-          variant="contained"
-          startIcon={<SendIcon />}
-          onClick={handleAddLink}
+        <div
+          className="field textarea border"
+          style={{
+            display: "flex",
+            flex: 1,
+            minHeight: "120px",
+            blockSize: "auto",
+            margin: 0,
+          }}
         >
-          Send
-        </Button>
-       
+          <textarea
+            ref={textareaRef}
+            value={rawLinks}
+            onChange={(e) => setRawLinks(e.target.value)}
+            aria-label="empty textarea"
+            placeholder="Enter download rawLinks here"
+            style={{
+              width: "100%",
+              height: "100%",
+              flex: 1,
+              minHeight: 0,
+              maxBlockSize: "none",
+              fieldSizing: "fixed",
+              resize: "none",
+            }}
+          />
+        </div>
       </div>
+        <div
+            id="add-buttons"
+            style={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: "8px",
+                width: "100%",
+                padding: "1ch",
+                flexShrink: 0,
+            }}
+        >
+            <label className="checkbox">
+                <input
+                    type="checkbox"
+                    checked={autoStart}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        setAutoStart(event.target.checked)
+                    }
+                />
+                <span>Autostart</span>
+            </label>
 
-      <textarea
-        ref={textareaRef}
-        value={rawLinks}
-        onChange={(e) => setRawLinks(e.target.value)}
-        aria-label="empty textarea"
-        placeholder="Enter download rawLinks here"
-        style={{ width: "100%", flex: 1, minHeight: 0, resize: "none" }}
-      />
+            <button
+                type="button"
+                className="circle transparent s"
+                aria-label="Paste Links"
+                onClick={handlePasteClick}
+            >
+                <i>content_paste</i>
+            </button>
 
-      {/* {[linkCollectorGroup].map((group) => (
-        <section key={group.name}>
-          <h2>
-            {group.name} (<code>{group.basePath}</code>)
-          </h2>
-          {group.endpoints.map((ep) => (
-            <EndpointCard key={ep} endpoint={ep} />
-          ))}
-        </section>
-      ))} */}
+            <button
+                type="button"
+                className="border m l"
+                style={{ flex: 1, whiteSpace: "nowrap" }}
+                onClick={handlePasteClick}
+            >
+                <i>content_paste</i>
+                <span>Paste Links</span>
+            </button>
+
+            <button
+                type="button"
+                style={{ flex: 1, whiteSpace: "nowrap" }}
+                onClick={handleAddLink}
+            >
+                <i>upload</i>
+                <span>Send</span>
+            </button>
+        </div>
     </div>
   );
 }
+
