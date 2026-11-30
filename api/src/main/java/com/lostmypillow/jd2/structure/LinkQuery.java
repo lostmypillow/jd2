@@ -1,5 +1,8 @@
 package com.lostmypillow.jd2.structure;
 
+/**
+ * JD2 wire filter for {@code /downloadsV2/queryLinks}.
+ */
 public record LinkQuery(
     Boolean addedDate,
     Boolean bytesLoaded,
@@ -24,6 +27,28 @@ public record LinkQuery(
     Boolean url
 ) {
     public LinkQuery() {
-        this(null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        this(
+                null,   // addedDate
+                true,   // bytesLoaded
+                true,   // bytesTotal
+                null,   // comment
+                true,   // enabled
+                true,   // eta
+                null,   // extractionStatus
+                true,   // finished
+                null,   // finishedDate
+                true,   // host
+                null,   // jobUUIDs
+                -1,     // maxResults (-1 = all)
+                null,   // packageUUIDs
+                null,   // password
+                null,   // priority
+                true,   // running
+                null,   // skipped
+                true,   // speed
+                0,      // startAt
+                true,   // status
+                true    // url
+        );
     }
 }

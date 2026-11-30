@@ -1,5 +1,8 @@
 package com.lostmypillow.jd2.structure;
 
+/**
+ * A link currently in JD2's link collector.
+ */
 public record CrawledLink(
     AvailableLinkState availability,
     Long bytesTotal,

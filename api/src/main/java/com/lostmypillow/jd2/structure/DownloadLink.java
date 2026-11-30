@@ -1,5 +1,8 @@
 package com.lostmypillow.jd2.structure;
 
+/**
+ * A link currently in JD2's download list.
+ */
 public record DownloadLink(
     Long addedDate,
     Long bytesLoaded,

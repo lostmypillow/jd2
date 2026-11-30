@@ -1,38 +1,38 @@
 package com.lostmypillow.jd2.structure;
 
-import com.lostmypillow.jd2.JsonQuery;
-import com.lostmypillow.jd2.util.Json;
-
-public record AddLinksQuery (
-    Boolean assignJobID,
-    Boolean autoExtract,
-    Boolean autostart,
-    String[] dataURLs,
-    Boolean deepDecrypt,
-    String destinationFolder,
-    String downloadPassword,
-    String extractPassword,
-    String links,
-    Boolean overwritePackagizerRules,
-    String packageName,
-    Priority priority,
-    String sourceUrl
+/**
+ * JD2 wire payload for {@code /linkgrabberv2/addLinks}.
+ */
+public record AddLinksQuery(
+        Boolean assignJobID,
+        Boolean autoExtract,
+        Boolean autostart,
+        String[] dataURLs,
+        Boolean deepDecrypt,
+        String destinationFolder,
+        String downloadPassword,
+        String extractPassword,
+        String links,
+        Boolean overwritePackagizerRules,
+        String packageName,
+        Priority priority,
+        String sourceUrl
 ) {
-    public AddLinksQuery(String links) {
+    public AddLinksQuery(String links, String packageName, String destinationFolder) {
         this(
                 true,
-                false,
-                false,
                 null,
                 false,
-                "/app",
-                "",
-                "",
+                null,
+                null,
+                destinationFolder,
+                null,
+                null,
                 links,
-                false,
-                "packageName",
-                Priority.HIGH,
-                links
+                null,
+                packageName,
+                null,
+                null
         );
     }
 }
