@@ -6,7 +6,7 @@ import {
 import { Add } from './pages/Add'
 import { Collector } from './pages/Collector'
 import { Home } from './pages/Home'
-import { Packages } from './pages/Packages'
+import { Downloads } from './pages/Downloads.tsx'
 import { Settings } from './pages/Settings'
 import { RootLayout } from './RootLayout'
 
@@ -22,8 +22,8 @@ const indexRoute = createRoute({
 
 const packagesRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/packages',
-  component: Packages,
+  path: '/downloads',
+  component: Downloads,
 })
 
 const collectorRoute = createRoute({

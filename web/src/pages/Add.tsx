@@ -1,29 +1,36 @@
 import { linkGrabberApi } from "../api";
 import { useRef, useState } from "react";
-import * as React from "react";
-
+import { useNavigate } from '@tanstack/react-router'
 export function Add() {
   const [rawLinks, setRawLinks] = useState<string>("");
-  const [autoStart, setAutoStart] = useState<boolean>(false);
+  // const [autoStart, setAutoStart] = useState<boolean>(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const [isCollecting, setIsCollecting] = useState<boolean>(false);
 
-  async function handlePasteClick() {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (!text) return;
-      setRawLinks((prev) => (prev ? `${prev}\n${text}` : text));
-      textareaRef.current?.focus();
-    } catch {
-      textareaRef.current?.focus();
-    }
-  }
-
+  // async function handlePasteClick() {
+  //   try {
+  //     const text = await navigator.clipboard.readText();
+  //     if (!text) return;
+  //     setRawLinks((prev) => (prev ? `${prev}\n${text}` : text));
+  //     textareaRef.current?.focus();
+  //   } catch {
+  //     textareaRef.current?.focus();
+  //   }
+  // }
+  const navigate = useNavigate()
   async function handleAddLink() {
-    // await linkGrabberApi.addLinks({
-    //   destinationFolder: "/downloads",
-    //   links: rawLinks,
-    // });
-      console.log(`Adding link ${rawLinks}`)
+      await linkGrabberApi.addLinks({
+          links: rawLinks,
+      });
+      console.log(`Added link ${rawLinks}, now navigating to collector`)
+      while (await linkGrabberApi.isCollecting()) {
+          setIsCollecting(true)
+      }
+      setIsCollecting(false)
+      await navigate({
+          to: '/collector'
+      })
+
   }
 
   return (
@@ -87,43 +94,49 @@ export function Add() {
                 flexShrink: 0,
             }}
         >
-            <label className="checkbox">
-                <input
-                    type="checkbox"
-                    checked={autoStart}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                        setAutoStart(event.target.checked)
-                    }
-                />
-                <span>Autostart</span>
-            </label>
+            {/*<label className="checkbox">*/}
+            {/*    <input*/}
+            {/*        type="checkbox"*/}
+            {/*        checked={autoStart}*/}
+            {/*        onChange={(event: React.ChangeEvent<HTMLInputElement>) =>*/}
+            {/*            setAutoStart(event.target.checked)*/}
+            {/*        }*/}
+            {/*    />*/}
+            {/*    <span>Autostart</span>*/}
+            {/*</label>*/}
 
-            <button
-                type="button"
-                className="circle transparent s"
-                aria-label="Paste Links"
-                onClick={handlePasteClick}
-            >
-                <i>content_paste</i>
-            </button>
+            {/*<button*/}
+            {/*    type="button"*/}
+            {/*    className="circle transparent s"*/}
+            {/*    aria-label="Paste Links"*/}
+            {/*    onClick={handlePasteClick}*/}
+            {/*>*/}
+            {/*    <i>content_paste</i>*/}
+            {/*</button>*/}
 
-            <button
-                type="button"
-                className="border m l"
-                style={{ flex: 1, whiteSpace: "nowrap" }}
-                onClick={handlePasteClick}
-            >
-                <i>content_paste</i>
-                <span>Paste Links</span>
-            </button>
+            {/*<button*/}
+            {/*    type="button"*/}
+            {/*    className="border m l"*/}
+            {/*    style={{ flex: 1, whiteSpace: "nowrap" }}*/}
+            {/*    onClick={handlePasteClick}*/}
+            {/*>*/}
+            {/*    <i>content_paste</i>*/}
+            {/*    <span>Paste Links</span>*/}
+            {/*</button>*/}
 
             <button
                 type="button"
                 style={{ flex: 1, whiteSpace: "nowrap" }}
                 onClick={handleAddLink}
+
             >
-                <i>upload</i>
-                <span>Send</span>
+                { isCollecting ? (
+                <>
+                    <progress className="circle small"></progress>
+                    <span>Sending...</span>
+                </>
+                ) : (<> <i>playlist_add</i>
+                <span>Send</span></>)}
             </button>
         </div>
     </div>

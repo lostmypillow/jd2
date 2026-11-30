@@ -1,32 +1,32 @@
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 
 const NAV_ITEMS = [
-  {
-    label: "Home",
-    to: "/",
-    icon: "home",
-  },
-  {
-    label: "Collector",
-    to: "/collector",
-    icon: "playlist_add",
-  },
+  // {
+  //   label: "Home",
+  //   to: "/",
+  //   icon: "home",
+  // },
+    {
+        label: "Downloads",
+        to: "/downloads",
+        icon: "downloading",
+    },
   {
     label: "Add",
     to: "/add",
     icon: "add",
   },
-  {
-    label: "Packages",
-    to: "/packages",
-    icon: "folder",
-  },
+    {
+        label: "Collector",
+        to: "/collector",
+        icon: "playlist_add_check",
+    },
 
-  {
-    label: "Settings",
-    to: "/settings",
-    icon: "settings",
-  },
+  // {
+  //   label: "Settings",
+  //   to: "/settings",
+  //   icon: "settings",
+  // },
 ] as const;
 
 export function RootLayout() {

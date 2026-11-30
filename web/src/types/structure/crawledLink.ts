@@ -14,7 +14,7 @@ export interface CrawledLink {
     packageUUID?: string | null
     priority?: Priority | null
     url?: string | null
-    uuid?: string | null
+    uuid?: string | number | null
     variant?: LinkVariant | null
     variants?: boolean | null
     infoMap?: JsonMap | null
