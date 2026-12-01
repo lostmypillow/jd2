@@ -1,0 +1,31 @@
+services:
+  jd2:
+    image: jd2
+    restart: unless-stopped
+    ports:
+      - "3128:3128"
+    volumes:
+      - ./downloads:/downloads
+
+  api:
+    image: git.lostmypillow.com/lostmypillow/jd2-api:${JD2_TAG:-latest}
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      JD_INSTANCE_URL: http://jd2:3128/
+    depends_on:
+      - jd2
+
+  web:
+    image: git.lostmypillow.com/lostmypillow/jd2-web:${JD2_TAG:-latest}
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+

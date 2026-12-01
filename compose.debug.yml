@@ -1,0 +1,52 @@
+services:
+  jd2:
+    image: jd2
+    restart: unless-stopped
+    ports:
+      - "3128:3128"
+    volumes:
+      - ./downloads:/downloads
+
+  api:
+    image: maven:3-eclipse-temurin-25
+    working_dir: /app
+    command: >
+      sh -c '
+        if [ -f /certs/cloudflare-gateway.crt ]; then
+          keytool -importcert -noprompt -trustcacerts -alias cloudflare-gateway -file /certs/cloudflare-gateway.crt -keystore "$$JAVA_HOME/lib/security/cacerts" -storepass changeit 2>/dev/null || true;
+        fi &&
+        exec mvn spring-boot:run -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+      '
+    ports:
+      - "8080:8080"
+      - "5005:5005"
+    environment:
+      JD_INSTANCE_URL: http://jd2:3128/
+    volumes:
+      - ./api:/app
+      - ./.certs:/certs:ro
+      - ${HOME}/.m2:/root/.m2
+    depends_on:
+      - jd2
+
+  web:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "corepack enable && pnpm install && pnpm dev --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    environment:
+      API_PROXY_TARGET: http://api:8080
+      NODE_EXTRA_CA_CERTS: /certs/cloudflare-gateway.crt
+    volumes:
+      - ./web:/app
+      - ./.certs:/certs:ro
+      - web-node-modules:/app/node_modules
+      - pnpm-store:/root/.local/share/pnpm/store
+    depends_on:
+      - api
+
+volumes:
+  web-node-modules:
+  pnpm-store:
+
